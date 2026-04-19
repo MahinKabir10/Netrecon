@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "targets": "127.0.0.1",
+    "speed": "normal",
+    "ports_scanned": 22,
+    "hosts_scanned": 1
+  },
+  "scan_time": "2026-04-19T16:47:56.464499",
+  "host_count": 1,
+  "hosts": [
+    {
+      "ip": "127.0.0.1",
+      "hostname": "view-localhost",
+      "is_alive": true,
+      "os_guess": "Unknown",
+      "ttl": null,
+      "open_port_count": 2,
+      "open_ports": [
+        {
+          "port": 135,
+          "state": "open",
+          "service": "MS-RPC",
+          "banner": ""
+        },
+        {
+          "port": 445,
+          "state": "open",
+          "service": "SMB",
+          "banner": ""
+        }
+      ]
+    }
+  ]
+}
