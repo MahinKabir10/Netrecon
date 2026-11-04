@@ -1,7 +1,7 @@
 # NetRecon — Network Reconnaissance & Port Scanner
 
 > A Python CLI tool for authorised network reconnaissance, host discovery, and port scanning.
-> Built as a portfolio project demonstrating practical offensive security concepts and clean Python engineering.
+> I built it to learn how network reconnaissance works, and I run it on my own lab network.
 
 ---
 
@@ -10,7 +10,7 @@
 **This tool is for authorised security testing and educational purposes only.**
 
 - Only scan networks and systems you own or have **explicit written permission** to test.
-- Unauthorised scanning may violate the **Computer Fraud and Abuse Act (CFAA)**, the **Computer Misuse Act (UK)**, and equivalent laws in your jurisdiction.
+- In Australia, unauthorised access to restricted computer data is an offence under **Part 10.7 of the Criminal Code Act 1995 (Cth)**. Other countries have similar laws, such as the US **Computer Fraud and Abuse Act** and the UK **Computer Misuse Act**.
 - The author assumes no liability for misuse. Use responsibly.
 
 ---
@@ -33,8 +33,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/netrecon.git
-cd netrecon
+git clone https://github.com/MahinKabir10/Netrecon.git
+cd Netrecon
 
 # Create a virtual environment (recommended)
 python -m venv venv
@@ -138,8 +138,6 @@ Rich colour-coded output with a summary table and per-host open port detail.
 └────────────────┴──────────┴─────────────┴───────────┘
 ```
 
-> *Screenshot placeholder — add a screenshot of your terminal output here.*
-
 ### HTML Report
 
 A dark-themed GitHub-style HTML report with:
@@ -147,7 +145,7 @@ A dark-themed GitHub-style HTML report with:
 - Per-host tables with port, state, service, and banner columns
 - Embedded disclaimer
 
-> *Screenshot placeholder — add a screenshot of the HTML report here.*
+`report.html` and `report.json` in this repo are a sample scan of my own machine (127.0.0.1).
 
 ### JSON Export
 
@@ -191,7 +189,7 @@ netrecon/
 ## How It Works
 
 1. **Host Discovery** — Sends ICMP echo requests using scapy (or a raw socket fallback). Measures TTL for OS guessing.
-2. **Port Scanning** — TCP `connect()` scan. Faster and more reliable than SYN scan without raw sockets, at the cost of leaving a connection log.
+2. **Port Scanning** — TCP `connect()` scan. It needs no raw sockets, unlike a SYN scan, but every connection shows up in the target's logs.
 3. **Banner Grabbing** — On confirmed open ports, sends an HTTP `GET` (for web ports) or reads immediately (for banner-on-connect services like SSH, FTP, SMTP).
 4. **OS Fingerprinting** — Compares observed TTL against known initial TTL values: ≤64 → Linux/macOS, ≤128 → Windows, ≤255 → Cisco/Solaris.
 5. **Reporting** — Generates a self-contained HTML report and a structured JSON file for programmatic use.
@@ -223,4 +221,4 @@ The author is not responsible for any illegal use. Always obtain written authori
 
 ---
 
-*Built with Python 3.10+ · Portfolio project by [Your Name]*
+*Built with Python 3.10+ by Md Mahin Kabir · [github.com/MahinKabir10](https://github.com/MahinKabir10)*
